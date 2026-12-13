@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-141805-F288-SikMaximumHessenbergToeplitzPermanent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "34af99d92e6e786cb7e3ec5d8dc0613e309e9b0596de5f2bc8903068457a20e1",
+      "source": {
+        "revision": "c87280acf042e37256394dfaaf7dc4cfdd14d47c",
+        "path": "README.md",
+        "sha256": "ce408ead9e81b53b211b6d68d37241ea182e41b6af3edae348c69c666ebaded2",
+        "authors": [
+          "Fatih Sik"
+        ],
+        "locator": "Comment, Fatih Sik’s conjecture, line 6",
+        "prior_credit": "Fatih Sik’s conjecture in Stefano Spezia’s OEIS entry A403328, revision 16, December 10, 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 7$, is the largest permanent among the permitted $n\\times n$ matrices attained by assigning $n+1$ to the first subdiagonal and $n,n-1,\\ldots,1$ to the main diagonal and successive superdiagonals?",
+          "title": "Maximum permanent of Hessenberg–Toeplitz matrices with consecutive diagonal values",
+          "value": "The conjecture identifies an exact maximizer for every order from seven onward."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 7$，在所有满足条件的 $n\\times n$ 矩阵中，将 $n+1$ 置于第一条下对角线，并将 $n,n-1,\\ldots,1$ 依次置于主对角线及各条上对角线，是否能达到最大的积和式？",
+          "title": "连续整数对角线取值的海森堡–托普利茨矩阵的最大积和式",
+          "value": "猜想给出了从七阶起每个阶数的精确极大配置。"
+        }
+      }
+    }
+  }
 }
