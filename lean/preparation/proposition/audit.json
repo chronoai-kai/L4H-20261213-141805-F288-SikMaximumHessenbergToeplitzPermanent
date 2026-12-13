@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首个允许的阶数是七，此时从第一条下对角线到最上一条共有八条。矩阵最左下角低于第一下对角线并填零。",
+      "clause": "maximum-permanent",
+      "conclusion": "对每个允许的排列，积和式不超过逆序配置。逆序也属于有限集合，所以不等式恰好给出最大值等式。",
+      "definitions": "槽位是列号加一减行号。同一槽位对应同一条对角线。逆序排列把第一条下对角线取为最大允许值。",
+      "dependencies": "使用 Mathlib 对有限矩阵的积和式以及有限自然数的逆序置换。范围证明仅确保对角线索引落在合法槽位内。",
+      "hypotheses": "第一条下对角线以下填零，其余阶数加一条对角线各取一个不同的正整数。双语假设明确了每条线的计数。",
+      "nonvacuity": "任意阶数下槽位集合上都有逆序置换。该置换产生一件合法的矩阵，因此比较族非空且所称上界可达。",
+      "quantifiers": "对所有至少为七的自然数阶数以及相应槽位的每个排列作比较。正整数条件由阶数下界给出。",
+      "scope_and_credit": "第六行的全阶猜想归于 Fatih Sik，矩阵定义来自 Stefano Spezia 的 OEIS 数列。有限计算支持个别阶数，并保留了全阶问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b90cdc6564a4598552a56d44046b5ba15acb8acff92fe523251ca94a4cfee6f",
+  "repository": "lean4human/L4H-20261213-141805-F288-SikMaximumHessenbergToeplitzPermanent",
+  "reviewer_operation": "site-review-cyfD8j6Jqamr4UhRjBFGI7-Qz8lBymAuzcJZqy1-g68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文第六行的等式要求固定的降序 Hessenberg–Toeplitz 矩阵在每个至少为七的阶数取到最大积和式。Lean 对同一阶数的所有排列作比较，使用同样的对角线偏移、零元素和自然数积和定义。逆序本身提供可达性，故可从比较恢复原等式。",
+  "source_digest": "ce408ead9e81b53b211b6d68d37241ea182e41b6af3edae348c69c666ebaded2",
+  "target_id": "proposition"
+}
