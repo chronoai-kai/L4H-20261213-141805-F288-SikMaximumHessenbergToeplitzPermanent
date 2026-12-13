@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjecture: a(n) = A403267(n) for n >= 7 (verified for 7 <= n <= 15). - _Fatih Sik_, Dec 10 2026",
+      "id": "maximum-permanent",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 ≤ n →\n    ∀ order : Equiv.Perm (Fin (n + 1)),\n      (hessenbergToeplitzMatrix order).permanent ≤\n        (hessenbergToeplitzMatrix (Fin.revPerm : Equiv.Perm (Fin (n + 1)))).permanent",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c87280acf042e37256394dfaaf7dc4cfdd14d47c",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts a universal upper bound attained by the displayed matrix.",
+      "credit": "Fatih Sik’s conjecture in Stefano Spezia’s OEIS entry A403328, revision 16, December 10, 2026.",
+      "motivation": "Determine the greatest permanent when all permitted diagonal values are prescribed.",
+      "statement": "For every integer $n\\ge 7$, is the largest permanent among the permitted $n\\times n$ matrices attained by assigning $n+1$ to the first subdiagonal and $n,n-1,\\ldots,1$ to the main diagonal and successive superdiagonals?",
+      "title": "Maximum permanent of Hessenberg–Toeplitz matrices with consecutive diagonal values"
+    },
+    "zh": {
+      "contribution": "目标断言所给矩阵达到对所有允许矩阵成立的上界。",
+      "credit": "Fatih Sik 的猜想，见 Stefano Spezia 编写的 OEIS 条目 A403328，二〇二六年十二月十日第 16 版。",
+      "motivation": "在各条对角线的取值给定时确定最大积和式。",
+      "statement": "对每个整数 $n\\ge 7$，在所有满足条件的 $n\\times n$ 矩阵中，将 $n+1$ 置于第一条下对角线，并将 $n,n-1,\\ldots,1$ 依次置于主对角线及各条上对角线，是否能达到最大的积和式？",
+      "title": "连续整数对角线取值的海森堡–托普利茨矩阵的最大积和式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-141805-F288-SikMaximumHessenbergToeplitzPermanent",
+  "review_scope": {
+    "boundary_cases": "The first required order is seven, and every diagonal offset from minus one through n minus one is included.",
+    "correspondence": {
+      "conclusion": "For every integer $n\\ge 7$, is the largest permanent among the permitted $n\\times n$ matrices attained by assigning $n+1$ to the first subdiagonal and $n,n-1,\\ldots,1$ to the main diagonal and successive superdiagonals?",
+      "correspondence": "The universal bound gives the claimed equality of the maximum and A403267 because the comparison matrix is admissible.",
+      "definitions": "Slot k corresponds to column offset k minus one. The reversal permutation takes the slots to n plus one through one.",
+      "hypotheses": "Each upper Hessenberg–Toeplitz matrix has zeros below its first subdiagonal. Assign $1,2,\\ldots,n+1$ bijectively to the first subdiagonal, the main diagonal and the $n-1$ superdiagonals. The descending assignment is the matrix defining OEIS A403267.",
+      "reviewer": "site-review-cyfD8j6Jqamr4UhRjBFGI7-Qz8lBymAuzcJZqy1-g68",
+      "scope": "Comment, Fatih Sik’s conjecture, line 6",
+      "source_statement": "Conjecture: a(n) = A403267(n) for n >= 7 (verified for 7 <= n <= 15). - _Fatih Sik_, Dec 10 2026"
+    },
+    "dependencies": "Mathlib's Matrix.permanent and Fin.revPerm.",
+    "domains": "Natural number entries in square matrices indexed by finite sets.",
+    "nonvacuity": "The descending assignment is the reversal permutation and belongs to the permitted family for each order.",
+    "preparer": "site-publication-c87280acf042e37256394dfaaf7dc4cfdd14d47c",
+    "reviewer": "site-review-cyfD8j6Jqamr4UhRjBFGI7-Qz8lBymAuzcJZqy1-g68",
+    "source_sha256": "ce408ead9e81b53b211b6d68d37241ea182e41b6af3edae348c69c666ebaded2",
+    "target_digest": "34af99d92e6e786cb7e3ec5d8dc0613e309e9b0596de5f2bc8903068457a20e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fatih Sik"
+    ],
+    "locator": "Comment, Fatih Sik’s conjecture, line 6",
+    "path": "README.md",
+    "prior_credit": "Fatih Sik’s conjecture in Stefano Spezia’s OEIS entry A403328, revision 16, December 10, 2026.",
+    "revision": "c87280acf042e37256394dfaaf7dc4cfdd14d47c",
+    "sha256": "ce408ead9e81b53b211b6d68d37241ea182e41b6af3edae348c69c666ebaded2"
+  },
+  "source_digest": "ce408ead9e81b53b211b6d68d37241ea182e41b6af3edae348c69c666ebaded2",
+  "sources": {
+    "README.md": {
+      "sha256": "ce408ead9e81b53b211b6d68d37241ea182e41b6af3edae348c69c666ebaded2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The entry on offset `k - 1` is the value assigned to slot `k`. -/\ndef hessenbergToeplitzMatrix {n : ℕ} (order : Equiv.Perm (Fin (n + 1))) :\n    Matrix (Fin n) (Fin n) ℕ := fun row column =>\n  if row.val ≤ column.val + 1 then\n    let slot : Fin (n + 1) := ⟨column.val + 1 - row.val, by omega⟩\n    (order slot).val + 1\n  else\n    0\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 ≤ n →\n    ∀ order : Equiv.Perm (Fin (n + 1)),\n      (hessenbergToeplitzMatrix order).permanent ≤\n        (hessenbergToeplitzMatrix (Fin.revPerm : Equiv.Perm (Fin (n + 1)))).permanent\n",
+    "state": "preparing",
+    "target_digest": "34af99d92e6e786cb7e3ec5d8dc0613e309e9b0596de5f2bc8903068457a20e1"
+  },
+  "target_id": "proposition"
+}
